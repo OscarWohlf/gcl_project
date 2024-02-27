@@ -5,7 +5,7 @@ open AST
 
 // Declare the tokens (terminal symbols)
 %token <int> NUM
-%token TIMES DIV PLUS MINUS POW LPAR RPAR EOF
+%token TIMES DIV PLUS MINUS POW LPAR RPAR EOF SKIP
 // NOTE: the actual formats of these tokens are defined in the lexer file
 //       as regular expressions
 
@@ -47,6 +47,7 @@ expression:
   | MINUS expression              { UMinusExpr($2) }
   | NUM                           { Num($1) }
   | LPAR expression RPAR          { $2 }
+  | SKIP                          { Skip }
 
 // Again, the code annotation specifies the result of parsing
 // For example { TimesExpr($1,$3) } specifies that parsing with the production

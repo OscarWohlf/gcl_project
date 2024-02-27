@@ -28,7 +28,9 @@ let parse parser src =
 
 let rec prettyPrint ast : string =
    // TODO: start here
-   failwith "GCL parser not yet implemented"
+   match ast with 
+   | Skip -> "skip"
+   | _ -> failwith "GCL parser not yet implemented"
 
 let analysis (input: Input) : Output =
     // TODO: change start_expression to start_commands

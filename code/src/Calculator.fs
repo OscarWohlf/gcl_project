@@ -12,14 +12,14 @@ let rec evaluate (expr: expr) : Result<int, string> =
         match evaluate x with
         | Ok a -> match evaluate y with
                         | Ok b -> Ok (a+b)
-                        | Error e -> failwith "Add Error"
-        | Error e -> failwith "Error"
+                        | Error e -> failwith e
+        | Error e -> failwith e
     | TimesExpr(x,y) ->
         match evaluate x with
         | Ok a -> match evaluate y with
                         | Ok b -> Ok (a*b)
-                        | Error e -> failwith "Mult Error"
-        | Error e -> failwith "Error"
+                        | Error e -> failwith e
+        | Error e -> failwith e
     | MinusExpr(x, y) -> 
         match evaluate x with
         | Ok a -> match evaluate y with
