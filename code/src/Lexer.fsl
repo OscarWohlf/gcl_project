@@ -33,3 +33,4 @@ rule tokenize = parse
 | ')'           { RPAR }
 | "skip"         { SKIP }
 | eof           { EOF }
+| "skip"        { SKIP }

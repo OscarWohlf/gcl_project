@@ -34,7 +34,7 @@ let rec prettyPrint ast : string =
 
 let analysis (input: Input) : Output =
     // TODO: change start_expression to start_commands
-    match parse Grammar.start_expression input.commands with
+    match parse Grammar.start_command input.commands with
         | Ok ast ->
             Console.Error.WriteLine("> {0}", ast)
             { pretty = prettyPrint ast }
