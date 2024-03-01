@@ -54,3 +54,5 @@ rule tokenize = parse
 | variable      { VAR(LexBuffer<_>.LexemeString lexbuf) }
 | "="           { EQUAL }
 | "!="          { NOTEQUAL }
+| "<"           { LESS }
+| "<="          { LESSEQUAL }

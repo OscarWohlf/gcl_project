@@ -23,6 +23,8 @@ type bool =
     | ShortOr of (bool * bool)
     | Equal of (expr * expr)
     | NotEqual of (expr * expr)
+    | Less of (expr * expr)
+    | LessEqual of (expr * expr)
 
 type command =
     | Skip
