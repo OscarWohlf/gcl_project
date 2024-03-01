@@ -56,3 +56,5 @@ rule tokenize = parse
 | "!="          { NOTEQUAL }
 | "<"           { LESS }
 | "<="          { LESSEQUAL }
+| ">"           { GREATER }
+| ">="          { GREATEREQUAL }

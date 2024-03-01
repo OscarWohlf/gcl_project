@@ -51,6 +51,8 @@ let rec prettyPrintBool ast : string =
     | NotEqual(b, b1) -> sprintf "(%s != %s)" (printExpr b) (printExpr b1)
     | Less(b, b1) -> sprintf "(%s < %s)" (printExpr b) (printExpr b1)
     | LessEqual(b, b1) -> sprintf "(%s <= %s)" (printExpr b) (printExpr b1)
+    | Greater(b, b1) -> sprintf "(%s > %s)" (printExpr b) (printExpr b1)
+    | GreaterEqual(b, b1) -> sprintf "(%s >= %s)" (printExpr b) (printExpr b1)
     | _ -> "fine"
 
 let rec prettyPrint (ast : command) : string =
