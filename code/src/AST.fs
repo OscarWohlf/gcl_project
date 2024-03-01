@@ -21,7 +21,8 @@ type bool =
     | Not of (bool)
     | ShortAnd of (bool * bool)
     | ShortOr of (bool * bool)
-
+    | Equal of (expr * expr)
+    | NotEqual of (expr * expr)
 
 type command =
     | Skip
