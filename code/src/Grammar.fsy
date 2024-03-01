@@ -7,9 +7,9 @@ open AST
 %token <int> NUM
 %token <string> VAR
 %token TIMES DIV PLUS MINUS POW LPAR RPAR LSPAR RSPAR EOF
-%token SKIP PROGRAM IF FI DO OD ASSIGNMENT
-%token TRUE FALSE AND OR NOT
-%token IMPLIES GUARDEDOR
+%token SKIP PROGRAM ASSIGNMENT IF FI DO OD
+%token TRUE FALSE AND OR NOT EQUAL NOTEQUAL GREATER GREATEREQUAL LESS LESSEQUAL
+%token IMPLIES
 
 // NOTE: the actual formats of these tokens are defined in the lexer file
 //       as regular expressions
@@ -74,7 +74,12 @@ boolean:
   | boolean OR boolean            { Or($1,$3) }
   | NOT boolean                   { Not($2)}
   | LPAR boolean RPAR             { $2 }
-  //| boolean SHORTAND boolean      { SHORTAND($1,$3) }
+  | boolean EQUAL boolean         { EQUAL($1,$3) }
+  | boolean NOTEQUAL boolean      { NOTEQUAL($1,$3) }
+  | boolean GREATER boolean       { GREATER($1,$3) }
+  | boolean GREATEREQUAL boolean  { GREATEREQUAL($1,$3) }
+  | boolean LESS boolean          { LESS($1,$3) }
+  | boolean LESSEQUAL boolean     { LESSEQUAL($1,$3) }
 
 command:
   | SKIP                                                 { Skip }

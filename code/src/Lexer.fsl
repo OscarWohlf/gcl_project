@@ -48,5 +48,14 @@ rule tokenize = parse
 | "do"          { DO }
 | "od"          { OD }
 | '!'           { NOT }
+<<<<<<< Updated upstream
 | ":="          { ASSIGNMENT }
 | variable      { VAR(LexBuffer<_>.LexemeString lexbuf) }
+=======
+| '<'           { LESS }
+| "<="          { LESSEQUAL }
+| '>'           { GREATER }
+| ">="          { GREATEREQUAL }
+| '='           { EQUAL }
+| "!="          { NOTEQUAL }
+>>>>>>> Stashed changes

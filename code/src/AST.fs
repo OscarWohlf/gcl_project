@@ -19,6 +19,12 @@ type bool =
     | And of (bool * bool)
     | Or of (bool * bool)
     | Not of (bool)
+    | Equal of (expr * expr)
+    | NotEqual of (expr * expr)
+    | Less of (expr * expr)
+    | LessEqual of (expr * expr)
+    | Greater of (expr * expr)
+    | GreaterEqual of (expr * expr)
 
 type command =
     | Skip

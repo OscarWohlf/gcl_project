@@ -44,8 +44,13 @@ let rec prettyPrintBool ast : string =
     | False -> "false"
     | Not(b) -> sprintf "!%s" (prettyPrintBool b)
     | And(b, b1) -> sprintf "(%s & %s)" (prettyPrintBool b) (prettyPrintBool b1)
-    //| ShortAnd(b, b1) -> sprintf "(%s && %s)" (prettyPrintBool b) (prettyPrintBool b1)
-    | _ -> "not ready"
+    | Equal(b, b1) -> sprintf "(%s = %s)" (printExpr b) (printExpr b1)
+    | NotEqual(b, b1) -> sprintf "(%s != %s)" (printExpr b) (printExpr b1)
+    | Less(b, b1) -> sprintf "(%s < %s)" (printExpr b) (printExpr b1)
+    | LessEqual(b, b1) -> sprintf "(%s <= %s)" (printExpr b) (printExpr b1)
+    | Greater(b, b1) -> sprintf "(%s > %s)" (printExpr b) (printExpr b1)
+    | GreaterEqual(b, b1) -> sprintf "(%s >= %s)" (printExpr b) (printExpr b1)
+    | _ -> "the resr"
 
 let rec prettyPrint (ast : command) : string =
     match ast with 
