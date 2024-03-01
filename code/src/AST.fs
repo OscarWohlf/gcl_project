@@ -32,4 +32,5 @@ type command =
 
 and gcommand = 
     | Implies of (bool * command)
+    | GuardedOr of (gcommand * gcommand)
 

@@ -58,6 +58,7 @@ let rec prettyPrint (ast : command) : string =
 and prettyPrintGCommand (ast : gcommand) : string = 
     match ast with
     | Implies(b, c) -> sprintf "%s -> \n   %s" (prettyPrintBool b) (prettyPrint c)
+    | GuardedOr(gc, gc') -> sprintf "%s | %s" (prettyPrintGCommand gc) (prettyPrintGCommand gc')
 
 let analysis (input: Input) : Output =
     // TODO: change start_expression to start_commands
