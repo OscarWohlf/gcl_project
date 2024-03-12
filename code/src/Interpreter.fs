@@ -1,7 +1,14 @@
 module Interpreter
 open Io.Interpreter
-open Io.GCL
-open AST
+
+let analysis (input: Input) : Output =
+    failwith "Interpreter not yet implemented" // TODO: start here
+
+    { initial_node = ""
+      final_node = ""
+      dot = ""
+      trace = []
+      termination = Terminated }
 
 let getValueOfVariable variable (memory: InterpreterMemory) : int64 =
     Map.find variable memory.variables
